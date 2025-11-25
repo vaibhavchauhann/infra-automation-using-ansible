@@ -1,0 +1,32 @@
+---
+- name: Update apt cache
+  apt:
+    update_cache: yes
+  tags: update
+
+- name: Install required packages
+  apt:
+    name:
+      - apache2
+      - git
+      - curl
+      - htop
+    state: present
+    update_cache: yes
+  tags: packages
+
+- name: Ensure Apache service is enabled and running
+  service:
+    name: apache2
+    state: started
+    enabled: yes
+  tags: apache
+
+- name: Deploy index.html to web root
+  copy:
+    src: index.html
+    dest: /var/www/html/index.html
+    owner: www-data
+    group: www-data
+    mode: '0644'
+  tags: apache
